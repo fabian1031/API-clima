@@ -379,3 +379,4 @@ vi.stubGlobal("localStorage", createLocalStorageMock());
 **`T12:00:00Z` en `new Date(dateStr)`** — Open-Meteo devuelve fechas como `"2026-05-22"`. Sin la hora explícita, `new Date` las interpreta como UTC midnight, que en zonas con offset negativo (ej. América) se convierte al día anterior. Agregar `T12:00:00Z` (mediodía UTC) elimina este edge case.
 
 **Sin frameworks** — La aplicación es lo suficientemente pequeña para no justificar la carga de un framework. Vanilla JS con módulos nativos mantiene el bundle en cero bytes.
+# API-clima
