@@ -1,0 +1,87 @@
+# ─── Dependencias ────────────────────────────────────────────────────────────
+node_modules/
+
+# ─── Variables de entorno y secretos ─────────────────────────────────────────
+# Nunca subir claves de API, tokens ni configuración sensible
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+
+# ─── Cobertura de tests ───────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ─── Salida de build / distribución ──────────────────────────────────────────
+dist/
+build/
+out/
+
+# ─── Caché de herramientas ────────────────────────────────────────────────────
+.cache/
+.vitest-cache/
+.eslintcache
+.stylelintcache
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+*.log.*
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── Sistema operativo ───────────────────────────────────────────────────────
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encdata
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ─── Editores e IDEs ──────────────────────────────────────────────────────────
+
+# Visual Studio Code
+.vscode/
+!.vscode/extensions.json
+
+# JetBrains (WebStorm, IntelliJ, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim / Neovim
+*.swp
+*.swo
+*.swn
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+
+# Emacs
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ─── Claude Code ─────────────────────────────────────────────────────────────
+# Datos de sesión local del asistente (no relevantes para el repositorio)
+.claude/

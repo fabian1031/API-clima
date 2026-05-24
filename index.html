@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Pro</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+    <main class="shell">
+        <section class="panel hero">
+            <div class="hero__text">
+                <p class="eyebrow">Open-Meteo • Weather Dashboard</p>
+                <h1>Clima actual con arquitectura modular</h1>
+                <p class="subtitle">
+                    Busca una ciudad y visualiza temperatura, sensación térmica, humedad, viento, precipitación y estado
+                    del clima.
+                </p>
+            </div>
+
+            <form id="weatherForm" class="search" novalidate>
+                <label class="sr-only" for="cityInput">Ciudad</label>
+                <input id="cityInput" name="city" type="text" inputmode="search" autocomplete="off"
+                    placeholder="Ejemplo: Bogotá" required />
+                <button id="searchBtn" type="submit">
+                    <span id="buttonText">Buscar</span>
+                    <span id="spinner" class="spinner hidden" aria-hidden="true"></span>
+                </button>
+            </form>
+
+            <div id="status" class="status" aria-live="polite"></div>
+            <div id="errorBox" class="error-box hidden" role="alert" aria-live="assertive"></div>
+        </section>
+
+        <section id="resultsSection" class="panel results hidden">
+            <header class="results__header">
+                <div>
+                    <h2 id="cityTitle"></h2>
+                    <p id="cityMeta"></p>
+                </div>
+                <div id="weatherBadge" class="badge"></div>
+            </header>
+
+            <div class="grid" id="weatherGrid">
+                <article class="card">
+                    <span class="card__icon">🌡️</span>
+                    <span class="card__label">Temperatura</span>
+                    <strong id="temperature" class="card__value"></strong>
+                </article>
+
+                <article class="card">
+                    <span class="card__icon">🥵</span>
+                    <span class="card__label">Sensación térmica</span>
+                    <strong id="apparentTemperature" class="card__value"></strong>
+                </article>
+
+                <article class="card">
+                    <span class="card__icon">💧</span>
+                    <span class="card__label">Humedad relativa</span>
+                    <strong id="humidity" class="card__value"></strong>
+                </article>
+
+                <article class="card">
+                    <span class="card__icon">🌬️</span>
+                    <span class="card__label">Velocidad del viento</span>
+                    <strong id="windSpeed" class="card__value"></strong>
+                </article>
+
+                <article class="card">
+                    <span class="card__icon">🧭</span>
+                    <span class="card__label">Dirección del viento</span>
+                    <strong id="windDirection" class="card__value"></strong>
+                </article>
+
+                <article class="card">
+                    <span class="card__icon">🌧️</span>
+                    <span class="card__label">Precipitación</span>
+                    <strong id="precipitation" class="card__value"></strong>
+                </article>
+
+                <article class="card card--wide">
+                    <span class="card__icon">☁️</span>
+                    <span class="card__label">Descripción del clima</span>
+                    <strong id="weatherDescription" class="card__value"></strong>
+                </article>
+            </div>
+        </section>
+
+        <section id="forecastSection" class="panel forecast hidden">
+            <h3 class="forecast__title">📅 Pronóstico 5 días</h3>
+            <div id="forecastGrid" class="forecast__grid"></div>
+        </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>

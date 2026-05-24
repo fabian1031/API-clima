@@ -1,0 +1,16 @@
+{
+  "name": "api-clima",
+  "version": "1.0.0",
+  "description": "Aplicación web meteorológica con Open-Meteo",
+  "main": "app.js",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "vitest": "^4.1.7"
+  }
+}
