@@ -5,6 +5,11 @@
 
 import { saveToCache, getFromCache } from "./cacheService.js";
 
+// Fallback para entornos sin Vite (tests con Node.js / Vitest)
+const env = (typeof import.meta !== "undefined" && import.meta.env) || {};
+const GEO_API     = env.VITE_GEO_API     ?? "https://geocoding-api.open-meteo.com/v1";
+const WEATHER_API = env.VITE_WEATHER_API  ?? "https://api.open-meteo.com/v1";
+
 /**
  * Mapa de errores estándar para devolver mensajes consistentes.
  * @type {Record<string, { status: number, message: string }>}
@@ -158,7 +163,7 @@ export async function getCityCoordinates(city) {
     }
 
     try {
-        const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
+        const url = new URL(`${GEO_API}/search`);
         url.searchParams.set("name", city.trim());
         url.searchParams.set("count", "1");
         url.searchParams.set("language", "es");
@@ -185,7 +190,7 @@ export async function getCityCoordinates(city) {
  */
 export async function getCurrentWeather(lat, lon) {
     try {
-        const url = new URL("https://api.open-meteo.com/v1/forecast");
+        const url = new URL(`${WEATHER_API}/forecast`);
         url.searchParams.set("latitude", String(lat));
         url.searchParams.set("longitude", String(lon));
         url.searchParams.set(
@@ -354,7 +359,7 @@ export async function getWeather(city) {
  */
 export async function getDailyForecast(lat, lon, days = 5) {
     try {
-        const url = new URL("https://api.open-meteo.com/v1/forecast");
+        const url = new URL(`${WEATHER_API}/forecast`);
         url.searchParams.set("latitude",     String(lat));
         url.searchParams.set("longitude",    String(lon));
         url.searchParams.set("daily",        "temperature_2m_max,temperature_2m_min,weather_code");

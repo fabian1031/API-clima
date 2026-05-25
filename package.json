@@ -4,13 +4,17 @@
   "description": "Aplicación web meteorológica con Open-Meteo",
   "main": "app.js",
   "scripts": {
-    "test": "vitest run"
+    "dev":     "vite",
+    "build":   "vite build",
+    "preview": "vite preview",
+    "test":    "vitest run"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "vite": "^8.0.14",
     "vitest": "^4.1.7"
   }
 }
